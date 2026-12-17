@@ -92,6 +92,56 @@ class Client:
             "GET", self._project(project_id) + "/invoices/" + uuid_path(invoice_id) + "/payments", filters
         )
 
+    def list_projects(self, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        return self._http.request("GET", "/v1/projects", filters)
+
+    def list_stores(self, project_id: str | UUID, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/stores", filters)
+
+    def get_capabilities(self) -> dict[str, Any]:
+        return self._http.request("GET", "/v1/capabilities")
+
+    def get_project(self, project_id: str | UUID) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id))
+
+    def create_project(self, settings: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        return self._http.request("POST", "/v1/projects", data=settings, idempotency_key=idempotency_key)
+
+    def update_project(self, project_id: str | UUID, settings: Mapping[str, Any], *, if_match: str | None = None) -> dict[str, Any]:
+        return self._http.request("PATCH", self._project(project_id), data=settings, if_match=if_match)
+
+    def get_store(self, project_id: str | UUID, store_id: str | UUID) -> dict[str, Any]:
+        return self._http.request("GET", self._store(project_id, store_id))
+
+    def create_store(self, project_id: str | UUID, settings: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        return self._http.request("POST", self._project(project_id) + "/stores", data=settings, idempotency_key=idempotency_key)
+
+    def update_store(self, project_id: str | UUID, store_id: str | UUID, settings: Mapping[str, Any], *, if_match: str | None = None) -> dict[str, Any]:
+        return self._http.request("PATCH", self._store(project_id, store_id), data=settings, if_match=if_match)
+
+    def get_overview(self, project_id: str | UUID, filters: Mapping[str, Any]) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/reports/overview", filters)
+
+    def list_project_payments(self, project_id: str | UUID, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/payments", filters)
+
+    def cancel_invoice(self, project_id: str | UUID, invoice_id: str | UUID, idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        return self._http.request("POST", self._project(project_id) + "/invoices/" + uuid_path(invoice_id) + "/cancel", data={}, idempotency_key=idempotency_key)
+
+    def list_deliveries(self, project_id: str | UUID, store_id: str | UUID, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        return self._http.request("GET", self._store(project_id, store_id) + "/deliveries", filters)
+
+    def resend_delivery(self, project_id: str | UUID, store_id: str | UUID, delivery_id: str | UUID, idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        return self._http.request("POST", self._store(project_id, store_id) + "/deliveries/" + uuid_path(delivery_id) + "/resend", data={}, idempotency_key=idempotency_key)
+
     def list_invoices(
         self, project_id: str | UUID, filters: Mapping[str, Any] | None = None
     ) -> dict[str, Any]:
@@ -181,17 +231,19 @@ class Client:
         return self._http.request("GET", self._store(project_id, store_id) + "/payment-assets")
 
     def update_store_payment_assets(
-        self, project_id: str | UUID, store_id: str | UUID, assets: list[Mapping[str, Any]]
+        self, project_id: str | UUID, store_id: str | UUID, assets: list[Mapping[str, Any]],
+        *, if_match: str | None = None,
     ) -> dict[str, Any]:
         """REPLACE the entire on-chain selection. [] clears it; does not configure Lightning."""
         if not isinstance(assets, list):
             raise ValidationError("assets must be a list of asset_id/display_order objects.")
         return self._http.request(
-            "PUT", self._store(project_id, store_id) + "/payment-assets", data={"assets": assets}
+            "PUT", self._store(project_id, store_id) + "/payment-assets", data={"assets": assets}, if_match=if_match
         )
 
     def update_store_confirmation_policy(
-        self, project_id: str | UUID, store_id: str | UUID, asset_id: str | UUID, policy: Mapping[str, Any]
+        self, project_id: str | UUID, store_id: str | UUID, asset_id: str | UUID, policy: Mapping[str, Any],
+        *, if_match: str | None = None,
     ) -> dict[str, Any]:
         return self._http.request(
             "PUT",
@@ -200,6 +252,7 @@ class Client:
             + uuid_path(asset_id)
             + "/confirmation-policy",
             data=policy,
+            if_match=if_match,
         )
 
     def list_project_wallets(self, project_id: str | UUID) -> dict[str, Any]:

@@ -1,7 +1,449 @@
 {
-  "merchant_version": "7.4.0",
+  "merchant_version": "9.4.3",
   "api_version": "v1",
   "endpoints": [
+    {
+      "id": "list-projects",
+      "method": "GET",
+      "path": "/v1/projects",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "project_id": "YOUR_PROJECT_ID",
+            "name": "Studio",
+            "enabled": true,
+            "updated_at": "2026-12-01T10:00:00Z",
+            "permissions": {
+              "read": true,
+              "manage_workspace": true,
+              "create_stores": true,
+              "create_invoices": true,
+              "manage_assets": true,
+              "cancel_invoices": true,
+              "resend_deliveries": true
+            }
+          }
+        ],
+        "pagination": {
+          "limit": 50,
+          "offset": 0,
+          "total": 1,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "list-stores",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/stores",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "project_id": "YOUR_PROJECT_ID",
+            "name": "Online",
+            "enabled": true,
+            "updated_at": "2026-12-01T10:00:00Z",
+            "permissions": {
+              "read": true,
+              "manage_workspace": true,
+              "create_invoices": true,
+              "manage_assets": true,
+              "cancel_invoices": true,
+              "resend_deliveries": true
+            },
+            "store_id": "YOUR_STORE_ID",
+            "is_default": true,
+            "project_enabled": true
+          }
+        ],
+        "pagination": {
+          "limit": 50,
+          "offset": 0,
+          "total": 1,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "get-capabilities",
+      "method": "GET",
+      "path": "/v1/capabilities",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": {
+          "api_version": "v1",
+          "version": "9.4.3",
+          "access_level": "read_write",
+          "project_count": 1,
+          "permissions": {
+            "read": true,
+            "manage_workspace": true,
+            "create_stores": true,
+            "create_invoices": true,
+            "manage_assets": true,
+            "cancel_invoices": true,
+            "resend_deliveries": true,
+            "create_projects": true
+          },
+          "features": [
+            "projects",
+            "stores",
+            "invoices",
+            "payment_assets",
+            "overview",
+            "payments",
+            "payment_changes",
+            "invoice_cancel",
+            "deliveries",
+            "delivery_resend",
+            "conditional_updates"
+          ]
+        }
+      }
+    },
+    {
+      "id": "get-project",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "name": "Studio",
+          "enabled": true,
+          "updated_at": "2026-12-01T10:00:00Z",
+          "permissions": {
+            "read": true,
+            "manage_workspace": true,
+            "create_stores": true,
+            "create_invoices": true,
+            "manage_assets": true,
+            "cancel_invoices": true,
+            "resend_deliveries": true
+          }
+        }
+      }
+    },
+    {
+      "id": "create-project",
+      "method": "POST",
+      "path": "/v1/projects",
+      "access": "write",
+      "body": {
+        "name": "Studio",
+        "enabled": true
+      },
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "name": "Studio",
+          "enabled": true,
+          "updated_at": "2026-12-01T10:00:00Z",
+          "permissions": {
+            "read": true,
+            "manage_workspace": true,
+            "create_stores": true,
+            "create_invoices": true,
+            "manage_assets": true,
+            "cancel_invoices": true,
+            "resend_deliveries": true
+          }
+        }
+      }
+    },
+    {
+      "id": "update-project",
+      "method": "PATCH",
+      "path": "/v1/projects/{project_id}",
+      "access": "write",
+      "body": {
+        "enabled": false
+      },
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "name": "Studio",
+          "enabled": false,
+          "updated_at": "2026-12-01T10:00:00Z",
+          "permissions": {
+            "read": true,
+            "manage_workspace": true,
+            "create_stores": true,
+            "create_invoices": false,
+            "manage_assets": false,
+            "cancel_invoices": true,
+            "resend_deliveries": false
+          }
+        }
+      }
+    },
+    {
+      "id": "get-store",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/stores/{store_id}",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "name": "Online",
+          "enabled": true,
+          "updated_at": "2026-12-01T10:00:00Z",
+          "permissions": {
+            "read": true,
+            "manage_workspace": true,
+            "create_invoices": true,
+            "manage_assets": true,
+            "cancel_invoices": true,
+            "resend_deliveries": true
+          },
+          "store_id": "YOUR_STORE_ID",
+          "is_default": true,
+          "project_enabled": true
+        }
+      }
+    },
+    {
+      "id": "create-store",
+      "method": "POST",
+      "path": "/v1/projects/{project_id}/stores",
+      "access": "write",
+      "body": {
+        "name": "Online",
+        "enabled": true
+      },
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "name": "Online",
+          "enabled": true,
+          "updated_at": "2026-12-01T10:00:00Z",
+          "permissions": {
+            "read": true,
+            "manage_workspace": true,
+            "create_invoices": true,
+            "manage_assets": true,
+            "cancel_invoices": true,
+            "resend_deliveries": true
+          },
+          "store_id": "YOUR_STORE_ID",
+          "is_default": true,
+          "project_enabled": true
+        }
+      }
+    },
+    {
+      "id": "update-store",
+      "method": "PATCH",
+      "path": "/v1/projects/{project_id}/stores/{store_id}",
+      "access": "write",
+      "body": {
+        "enabled": false
+      },
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "name": "Online",
+          "enabled": false,
+          "updated_at": "2026-12-01T10:00:00Z",
+          "permissions": {
+            "read": true,
+            "manage_workspace": true,
+            "create_invoices": false,
+            "manage_assets": false,
+            "cancel_invoices": true,
+            "resend_deliveries": false
+          },
+          "store_id": "YOUR_STORE_ID",
+          "is_default": true,
+          "project_enabled": true
+        }
+      }
+    },
+    {
+      "id": "reports-overview",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/reports/overview",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "store_id": null,
+          "basis": "settled_at",
+          "timezone": "Europe/Berlin",
+          "from": "2026-12-01T00:00:00Z",
+          "to": "2027-01-01T00:00:00Z",
+          "invoice_count": 1,
+          "status_counts": {
+            "new": 0,
+            "processing": 0,
+            "settled": 1,
+            "cancelled": 0,
+            "invalid": 0,
+            "expired": 0
+          },
+          "settled_totals": [
+            {
+              "currency": "EUR",
+              "invoice_count": 1,
+              "amount": "25.01"
+            }
+          ],
+          "daily": [
+            {
+              "day": "2026-12-01",
+              "currency": "EUR",
+              "invoice_count": 1,
+              "amount": "25.01"
+            }
+          ],
+          "received_assets": [
+            {
+              "asset_id": "YOUR_ASSET_ID",
+              "symbol": "USDC",
+              "chain_slug": "base",
+              "network": "mainnet",
+              "payment_rail": "onchain",
+              "asset_decimals": 6,
+              "amount": "29.25",
+              "amount_atomic": "29250000"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "list-project-payments",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/payments",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "project_id": "YOUR_PROJECT_ID",
+            "store_id": "YOUR_STORE_ID",
+            "invoice_id": "YOUR_INVOICE_ID",
+            "payment_id": "YOUR_PAYMENT_ID",
+            "payment_method_id": "YOUR_PAYMENT_METHOD_ID",
+            "asset_id": "YOUR_ASSET_ID",
+            "chain_slug": "ethereum",
+            "network": "mainnet",
+            "symbol": "USDC",
+            "asset_decimals": 6,
+            "payment_rail": "onchain",
+            "amount": "29.25",
+            "amount_atomic": "29250000",
+            "transaction_id": "YOUR_TRANSACTION_HASH",
+            "payment_hash": null,
+            "event_index": 1,
+            "status": "reorged",
+            "counts_towards_received": false,
+            "confirmations": 0,
+            "block_height": null,
+            "block_reference": null,
+            "finalized_at": null,
+            "observed_at": "2026-12-01T10:00:00Z",
+            "chain_time": "2026-12-01T10:00:00Z",
+            "change_cursor": "243",
+            "changed_at": "2026-12-01T10:00:00Z"
+          }
+        ],
+        "pagination": {
+          "limit": 50,
+          "offset": 0,
+          "total": 1,
+          "has_more": false
+        },
+        "next_cursor": "243"
+      }
+    },
+    {
+      "id": "cancel-invoice",
+      "method": "POST",
+      "path": "/v1/projects/{project_id}/invoices/{invoice_id}/cancel",
+      "access": "write",
+      "body": {},
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "store_id": "YOUR_STORE_ID",
+          "invoice_id": "YOUR_INVOICE_ID",
+          "status": "cancelled"
+        }
+      }
+    },
+    {
+      "id": "list-deliveries",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/stores/{store_id}/deliveries",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "project_id": "YOUR_PROJECT_ID",
+            "store_id": "YOUR_STORE_ID",
+            "invoice_id": "YOUR_INVOICE_ID",
+            "delivery_id": "YOUR_DELIVERY_ID",
+            "original_delivery_id": null,
+            "event_id": "YOUR_EVENT_ID",
+            "event_type": "invoice.settled",
+            "delivery_kind": "ipn",
+            "status": "failed",
+            "attempt_count": 3,
+            "response_status": 503,
+            "first_attempt_at": "2026-12-01T10:00:00Z",
+            "last_attempt_at": "2026-12-01T10:00:00Z",
+            "completed_at": "2026-12-01T10:00:00Z",
+            "next_attempt_at": null,
+            "created_at": "2026-12-01T10:00:00Z",
+            "updated_at": "2026-12-01T10:00:00Z"
+          }
+        ],
+        "pagination": {
+          "limit": 50,
+          "offset": 0,
+          "total": 1,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "resend-delivery",
+      "method": "POST",
+      "path": "/v1/projects/{project_id}/stores/{store_id}/deliveries/{delivery_id}/resend",
+      "access": "write",
+      "body": {},
+      "response": {
+        "data": {
+          "project_id": "YOUR_PROJECT_ID",
+          "store_id": "YOUR_STORE_ID",
+          "invoice_id": "YOUR_INVOICE_ID",
+          "delivery_id": "NEW_DELIVERY_ID",
+          "original_delivery_id": "YOUR_DELIVERY_ID",
+          "event_id": "YOUR_EVENT_ID",
+          "event_type": "invoice.settled",
+          "delivery_kind": "ipn",
+          "status": "pending",
+          "attempt_count": 0,
+          "response_status": null,
+          "first_attempt_at": null,
+          "last_attempt_at": null,
+          "completed_at": null,
+          "next_attempt_at": "2026-12-01T10:00:00Z",
+          "created_at": "2026-12-01T10:00:00Z",
+          "updated_at": "2026-12-01T10:00:00Z"
+        }
+      }
+    },
     {
       "id": "reconciliation-list",
       "method": "GET",

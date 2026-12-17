@@ -35,7 +35,7 @@ class ClientTests(unittest.TestCase):
 
     def test_all_18_public_contracts(self):
         catalog = json.loads((Path(__file__).parent / "fixtures/api-v1.json").read_text())
-        self.assertEqual(18, len(catalog["endpoints"]))
+        self.assertEqual(32, len(catalog["endpoints"]))
         for endpoint in catalog["endpoints"]:
             with self.subTest(endpoint=endpoint["id"]):
                 transport = FakeTransport(reply(endpoint["response"]))
@@ -46,7 +46,7 @@ class ClientTests(unittest.TestCase):
                 request = transport.requests[0]
                 self.assertEqual(endpoint["method"], request.method)
                 path = endpoint["path"].format(
-                    project_id=PROJECT, store_id=STORE, invoice_id=INVOICE, asset_id=ASSET
+                    project_id=PROJECT, store_id=STORE, invoice_id=INVOICE, asset_id=ASSET, delivery_id=INVOICE
                 )
                 self.assertEqual(path, urlsplit(request.url).path)
                 self.assertEqual(
@@ -56,6 +56,17 @@ class ClientTests(unittest.TestCase):
                 self.assertEqual(endpoint["body"], None if request.body is None else json.loads(request.body))
                 if endpoint["id"] == "create-invoice":
                     self.assertEqual("persisted-order-1042", request.headers["Idempotency-Key"])
+
+    def test_conditional_workspace_writes(self):
+        transport = FakeTransport(reply(), reply())
+        client = Client("https://api.example.test/", TOKEN, transport=transport)
+        tag = '"' + "a" * 64 + '"'
+        client.update_store(PROJECT, STORE, {"enabled": False}, if_match=tag)
+        client.update_store_payment_assets(PROJECT, STORE, [], if_match=tag)
+        for request in transport.requests:
+            self.assertEqual(request.headers["If-Match"], tag)
+        with self.assertRaises(ValidationError):
+            client.update_project(PROJECT, {"enabled": False}, if_match="invalid")
 
     def test_exact_money_decimal_and_canonical_bytes(self):
         transport = FakeTransport(

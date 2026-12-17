@@ -197,3 +197,5 @@ Delivery is at-least-once, can be delayed/out of order, and keeps the original s
 ## Upgrade note
 
 Update receivers that require exactly nine fields or compare whole bodies for duplicate invoice revisions. SDK 2.1.0 accepts retained legacy events and the new version-2 payload. The optional fields do not change your invoice total or fulfilment rules.
+
+On merchant 9.4.3 or later, [inspect failed deliveries and request a retry](workspace.md#sales-and-delivery-tracking). Retries reuse the original event ID.

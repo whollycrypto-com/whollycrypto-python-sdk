@@ -56,19 +56,24 @@ class JSONClient:
         data: Mapping[str, Any] | None = None,
         idempotency_key: str | None = None,
         authenticated: bool = True,
+        if_match: str | None = None,
     ) -> dict[str, Any]:
         self.last_response = None
         if self._closed:
             raise ValidationError("This client is closed; create a new client.")
-        if method not in ("GET", "POST", "PUT"):
+        if method not in ("GET", "POST", "PUT", "PATCH"):
             raise ValidationError("Unsupported HTTP method.")
-        if method in ("POST", "PUT") and not isinstance(data, Mapping):
+        if method in ("POST", "PUT", "PATCH") and not isinstance(data, Mapping):
             raise ValidationError("Write requests require a JSON object body.")
         headers = {"Accept": "application/json", "User-Agent": "WhollyCrypto-Python/" + __version__}
         if authenticated:
             if self._token is None:
                 raise ValidationError("This operation requires a merchant API token.")
             headers["Authorization"] = "Bearer " + self._token
+        if if_match is not None:
+            if not isinstance(if_match, str) or not re.fullmatch(r'"[a-f0-9]{64}"', if_match):
+                raise ValidationError("Use the quoted ETag from the latest settings response.")
+            headers["If-Match"] = if_match
         if idempotency_key is not None:
             if not isinstance(idempotency_key, str) or not re.fullmatch(
                 r"[\x21-\x7e]{1,128}", idempotency_key

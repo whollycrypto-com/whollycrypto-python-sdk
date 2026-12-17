@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add 14 merchant workspace operations for Wholly Crypto 9.4.3, including discovery, reports, payment changes and delivery retries. Project, store and payment asset edits accept a conditional ETag.
+
 ## 2.7.0 - 2026-10-06
 
 - Add a separate Marketplace client for merchant 8.0.0: 45 scoped routes for vendors, allocations, protected balances, payout approval, policies and signed events.

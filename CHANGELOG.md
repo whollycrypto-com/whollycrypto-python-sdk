@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2.8.0 - 2026-12-17
 
-- Add 18 merchant routes for Wholly Crypto 9.4.4. Preview fees, approve and track transfers, configure sweep rules and manage saved addresses with separate permissions.
-
+- Support 17 treasury and address book routes for Wholly Crypto 9.4.5. Use `send()` for a single authorized send, or preview without spending. Track transfers, configure sweeps and manage destinations with independent permissions.
+- Direct sends require an explicitly granted key with USD limits. No key receives this permission automatically.
 - Add 14 merchant workspace operations for Wholly Crypto 9.4.3, including discovery, reports, payment changes and delivery retries. Project, store and payment asset edits accept a conditional ETag.
 
 ## 2.7.0 - 2026-10-06

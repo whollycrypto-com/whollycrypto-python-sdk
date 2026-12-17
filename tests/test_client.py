@@ -33,9 +33,21 @@ class ClientTests(unittest.TestCase):
             self.assertNotIn(TOKEN, str(error))
         self.assertEqual(APIError(400,'http_error',None,Response(400,{},b'not JSON')).details,{})
 
-    def test_all_18_public_contracts(self):
+    def test_direct_send(self):
+        transport = FakeTransport(reply())
+        client = Client("https://api.example.test", TOKEN, transport=transport)
+        payload = {"transfer":{"action":"sweep"}, "maximum_fee_atomic":"9007199254740993"}
+        client.send(PROJECT, payload, "single-send")
+        with self.assertRaises(ValidationError):
+            client.send(PROJECT, {"mode":"preview"}, "wrong-mode")
+        self.assertEqual(len(transport.requests), 1)
+        request = transport.requests[0]
+        self.assertEqual(request.headers["Idempotency-Key"], "single-send")
+        self.assertEqual(json.loads(request.body), dict(payload, mode="direct"))
+
+    def test_all_public_contracts(self):
         catalog = json.loads((Path(__file__).parent / "fixtures/api-v1.json").read_text())
-        self.assertEqual(50, len(catalog["endpoints"]))
+        self.assertEqual(49, len(catalog["endpoints"]))
         for endpoint in catalog["endpoints"]:
             with self.subTest(endpoint=endpoint["id"]):
                 transport = FakeTransport(reply(endpoint["response"]))
@@ -56,7 +68,7 @@ class ClientTests(unittest.TestCase):
                 self.assertEqual(endpoint["body"], None if request.body is None else json.loads(request.body))
                 if endpoint["id"] in {"save-sweep", "update-address", "delete-address"}:
                     self.assertEqual('"' + 'a' * 64 + '"', request.headers["If-Match"])
-                if endpoint["id"] in {"prepare-transfer", "approve-transfer", "cancel-transfer", "create-address"}:
+                if endpoint["id"] in {"send-transfer",  "cancel-transfer", "create-address"}:
                     self.assertEqual("workspace-001", request.headers["Idempotency-Key"])
                 if endpoint["id"] == "create-invoice":
                     self.assertEqual("persisted-order-1042", request.headers["Idempotency-Key"])

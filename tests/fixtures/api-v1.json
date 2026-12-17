@@ -1,5 +1,5 @@
 {
-  "merchant_version": "9.4.4",
+  "merchant_version": "9.4.5",
   "api_version": "v1",
   "endpoints": [
     {
@@ -21,8 +21,10 @@
             "amount_atomic": "25000000",
             "destination_address": "YOUR_DESTINATION_ADDRESS",
             "dry_run": true,
+            "direct_send": false,
             "status": "queued",
             "intent_id": null,
+            "reason_code": null,
             "needs_attention": false
           }
         ],
@@ -35,19 +37,19 @@
       }
     },
     {
-      "id": "prepare-transfer",
+      "id": "send-transfer",
       "method": "POST",
       "path": "/v1/projects/{project_id}/treasury/transfers",
       "access": "write",
       "body": {
+        "mode": "preview",
         "transfer": {
           "wallet_id": "YOUR_WALLET_ID",
           "asset_id": "YOUR_ASSET_ID",
           "action": "send",
           "destination_address": "YOUR_DESTINATION_ADDRESS",
           "amount_atomic": "25000000",
-          "fee_tier": "medium",
-          "dry_run": true
+          "fee_tier": "medium"
         }
       },
       "response": {
@@ -62,8 +64,10 @@
           "amount_atomic": "25000000",
           "destination_address": "YOUR_DESTINATION_ADDRESS",
           "dry_run": true,
+          "direct_send": false,
           "status": "queued",
           "intent_id": null,
+          "reason_code": null,
           "needs_attention": false
         }
       }
@@ -86,8 +90,10 @@
           "amount_atomic": "25000000",
           "destination_address": "YOUR_DESTINATION_ADDRESS",
           "dry_run": false,
-          "status": "ready",
+          "direct_send": true,
+          "status": "running",
           "intent_id": "YOUR_INTENT_ID",
+          "reason_code": null,
           "needs_attention": false,
           "quote": {
             "intent_id": "YOUR_INTENT_ID",
@@ -106,37 +112,8 @@
             "dry_run": false,
             "plan_hash": "YOUR_PLAN_HASH",
             "quote_expires_at": "2026-12-17T15:05:00Z",
-            "transactions": [],
-            "approval_challenge": "YOUR_APPROVAL_CHALLENGE"
+            "transactions": []
           }
-        }
-      }
-    },
-    {
-      "id": "approve-transfer",
-      "method": "POST",
-      "path": "/v1/projects/{project_id}/treasury/transfers/{transfer_id}/approve",
-      "access": "write",
-      "body": {
-        "expected_plan_hash": "YOUR_PLAN_HASH",
-        "approval_challenge": "YOUR_APPROVAL_CHALLENGE",
-        "confirm": true
-      },
-      "response": {
-        "data": {
-          "transfer_id": "YOUR_TRANSFER_ID",
-          "project_id": "YOUR_PROJECT_ID",
-          "asset_id": "YOUR_ASSET_ID",
-          "chain_slug": "ethereum",
-          "network": "mainnet",
-          "symbol": "USDC",
-          "decimals": 6,
-          "amount_atomic": "25000000",
-          "destination_address": "YOUR_DESTINATION_ADDRESS",
-          "dry_run": false,
-          "status": "running",
-          "intent_id": "YOUR_INTENT_ID",
-          "needs_attention": false
         }
       }
     },
@@ -553,8 +530,8 @@
               "read": true,
               "manage_workspace": true,
               "treasury_read": false,
-              "treasury_prepare": false,
-              "treasury_approve": false,
+              "treasury_preview": false,
+              "treasury_send_direct": false,
               "treasury_sweeps": false,
               "address_book_read": false,
               "address_book_manage": false,
@@ -591,8 +568,8 @@
               "read": true,
               "manage_workspace": true,
               "treasury_read": false,
-              "treasury_prepare": false,
-              "treasury_approve": false,
+              "treasury_preview": false,
+              "treasury_send_direct": false,
               "treasury_sweeps": false,
               "address_book_read": false,
               "address_book_manage": false,
@@ -623,15 +600,15 @@
       "response": {
         "data": {
           "api_version": "v1",
-          "version": "9.4.4",
+          "version": "9.4.5",
           "access_level": "read_write",
           "project_count": 1,
           "permissions": {
             "read": true,
             "manage_workspace": true,
             "treasury_read": false,
-            "treasury_prepare": false,
-            "treasury_approve": false,
+            "treasury_preview": false,
+            "treasury_send_direct": false,
             "treasury_sweeps": false,
             "address_book_read": false,
             "address_book_manage": false,
@@ -676,8 +653,8 @@
             "read": true,
             "manage_workspace": true,
             "treasury_read": false,
-            "treasury_prepare": false,
-            "treasury_approve": false,
+            "treasury_preview": false,
+            "treasury_send_direct": false,
             "treasury_sweeps": false,
             "address_book_read": false,
             "address_book_manage": false,
@@ -709,8 +686,8 @@
             "read": true,
             "manage_workspace": true,
             "treasury_read": false,
-            "treasury_prepare": false,
-            "treasury_approve": false,
+            "treasury_preview": false,
+            "treasury_send_direct": false,
             "treasury_sweeps": false,
             "address_book_read": false,
             "address_book_manage": false,
@@ -741,8 +718,8 @@
             "read": true,
             "manage_workspace": true,
             "treasury_read": false,
-            "treasury_prepare": false,
-            "treasury_approve": false,
+            "treasury_preview": false,
+            "treasury_send_direct": false,
             "treasury_sweeps": false,
             "address_book_read": false,
             "address_book_manage": false,
@@ -771,8 +748,8 @@
             "read": true,
             "manage_workspace": true,
             "treasury_read": false,
-            "treasury_prepare": false,
-            "treasury_approve": false,
+            "treasury_preview": false,
+            "treasury_send_direct": false,
             "treasury_sweeps": false,
             "address_book_read": false,
             "address_book_manage": false,
@@ -806,8 +783,8 @@
             "read": true,
             "manage_workspace": true,
             "treasury_read": false,
-            "treasury_prepare": false,
-            "treasury_approve": false,
+            "treasury_preview": false,
+            "treasury_send_direct": false,
             "treasury_sweeps": false,
             "address_book_read": false,
             "address_book_manage": false,
@@ -840,8 +817,8 @@
             "read": true,
             "manage_workspace": true,
             "treasury_read": false,
-            "treasury_prepare": false,
-            "treasury_approve": false,
+            "treasury_preview": false,
+            "treasury_send_direct": false,
             "treasury_sweeps": false,
             "address_book_read": false,
             "address_book_manage": false,

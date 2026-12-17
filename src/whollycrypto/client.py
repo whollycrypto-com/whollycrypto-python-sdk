@@ -95,18 +95,26 @@ class Client:
     def list_transfers(self, project_id: str | UUID, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
         return self._http.request("GET", self._project(project_id) + "/treasury/transfers", filters)
 
-    def prepare_transfer(self, project_id: str | UUID, payload: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
+    def preview_transfer(self, project_id: str | UUID, payload: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
         if not isinstance(idempotency_key, str):
             raise ValidationError("An explicit idempotency key is required.")
-        return self._http.request("POST", self._project(project_id) + "/treasury/transfers", data=payload, idempotency_key=idempotency_key)
+        if (payload.get("mode", "preview") != "preview" or
+                payload.get("transfer", {}).get("dry_run", True) is not True):
+            raise ValidationError("Conflicting transfer mode.")
+        body = {**payload, "mode": "preview"}
+        return self._http.request("POST", self._project(project_id) + "/treasury/transfers", data=body, idempotency_key=idempotency_key)
+
+    def send(self, project_id: str | UUID, payload: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        if (payload.get("mode", "direct") != "direct" or
+                payload.get("transfer", {}).get("dry_run", False) is not False):
+            raise ValidationError("Conflicting transfer mode.")
+        body = {**payload, "mode": "direct"}
+        return self._http.request("POST", self._project(project_id) + "/treasury/transfers", data=body, idempotency_key=idempotency_key)
 
     def get_transfer(self, project_id: str | UUID, transfer_id: str | UUID) -> dict[str, Any]:
         return self._http.request("GET", self._project(project_id) + "/treasury/transfers/" + uuid_path(transfer_id))
-
-    def approve_transfer(self, project_id: str | UUID, transfer_id: str | UUID, payload: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
-        if not isinstance(idempotency_key, str):
-            raise ValidationError("An explicit idempotency key is required.")
-        return self._http.request("POST", self._project(project_id) + "/treasury/transfers/" + uuid_path(transfer_id) + "/approve", data=payload, idempotency_key=idempotency_key)
 
     def cancel_transfer(self, project_id: str | UUID, transfer_id: str | UUID, idempotency_key: str) -> dict[str, Any]:
         if not isinstance(idempotency_key, str):

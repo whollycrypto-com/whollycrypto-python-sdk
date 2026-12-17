@@ -12,7 +12,7 @@ The official Python client for your **self-hosted Wholly Crypto merchant API**.
 Create invoices, check payments, manage accepted assets and verify IPN/webhooks.
 
 Python **3.10+**. Standard library only, with **no runtime dependencies**.
-SDK **2.7.0** targets API **v1**, tested against merchant **8.0.0**.
+SDK **2.8.0** targets API **v1**, tested against the merchant **9.4.5** API contract.
 SDK and merchant versions are independent.
 
 
@@ -38,7 +38,7 @@ Use a virtual environment for your application. Import the package as `whollycry
 
 ### Without pip (manual download)
 
-1. [Download SDK 2.7.0 as a ZIP](https://github.com/whollycrypto-com/whollycrypto-python-sdk/archive/refs/tags/v2.7.0.zip).
+1. [Download SDK 2.8.0 as a ZIP](https://github.com/whollycrypto-com/whollycrypto-python-sdk/archive/refs/tags/v2.8.0.zip).
 2. Extract it and copy the complete **`src/whollycrypto/` folder** beside your
    application script. Keep the SDK's `LICENSE` with your copy. Do not copy only `__init__.py`.
 3. Import it normally. No pip, build tools or third-party packages are needed:
@@ -234,7 +234,7 @@ the server binds idempotency to the original credential and **exact raw JSON byt
 
 ## Merchant API methods
 
-See [Treasury and address book](examples/treasury.md) for a preview-only example and permissions in Wholly Crypto 9.4.4 and later.
+See [Treasury and address book](examples/treasury.md) for a safe fee preview, one-request `send()` and the required spending limits in Wholly Crypto 9.4.5 and later.
 
 See [merchant workspace discovery and edits](examples/workspace.md) for Wholly Crypto 9.4.3 and later. Read-only keys can list assigned projects and their stores without MCP. Workspace administration requires a separate grant.
 

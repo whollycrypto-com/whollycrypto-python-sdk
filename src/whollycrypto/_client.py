@@ -61,7 +61,7 @@ class JSONClient:
         self.last_response = None
         if self._closed:
             raise ValidationError("This client is closed; create a new client.")
-        if method not in ("GET", "POST", "PUT", "PATCH"):
+        if method not in ("GET", "POST", "PUT", "PATCH", "DELETE"):
             raise ValidationError("Unsupported HTTP method.")
         if method in ("POST", "PUT", "PATCH") and not isinstance(data, Mapping):
             raise ValidationError("Write requests require a JSON object body.")

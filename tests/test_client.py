@@ -35,7 +35,7 @@ class ClientTests(unittest.TestCase):
 
     def test_all_18_public_contracts(self):
         catalog = json.loads((Path(__file__).parent / "fixtures/api-v1.json").read_text())
-        self.assertEqual(32, len(catalog["endpoints"]))
+        self.assertEqual(50, len(catalog["endpoints"]))
         for endpoint in catalog["endpoints"]:
             with self.subTest(endpoint=endpoint["id"]):
                 transport = FakeTransport(reply(endpoint["response"]))
@@ -46,7 +46,7 @@ class ClientTests(unittest.TestCase):
                 request = transport.requests[0]
                 self.assertEqual(endpoint["method"], request.method)
                 path = endpoint["path"].format(
-                    project_id=PROJECT, store_id=STORE, invoice_id=INVOICE, asset_id=ASSET, delivery_id=INVOICE
+                    project_id=PROJECT, store_id=STORE, invoice_id=INVOICE, asset_id=ASSET, delivery_id=INVOICE, entry_id=INVOICE, transfer_id=INVOICE, intent_id=INVOICE
                 )
                 self.assertEqual(path, urlsplit(request.url).path)
                 self.assertEqual(
@@ -54,6 +54,10 @@ class ClientTests(unittest.TestCase):
                     request.headers.get("Authorization"),
                 )
                 self.assertEqual(endpoint["body"], None if request.body is None else json.loads(request.body))
+                if endpoint["id"] in {"save-sweep", "update-address", "delete-address"}:
+                    self.assertEqual('"' + 'a' * 64 + '"', request.headers["If-Match"])
+                if endpoint["id"] in {"prepare-transfer", "approve-transfer", "cancel-transfer", "create-address"}:
+                    self.assertEqual("workspace-001", request.headers["Idempotency-Key"])
                 if endpoint["id"] == "create-invoice":
                     self.assertEqual("persisted-order-1042", request.headers["Idempotency-Key"])
 

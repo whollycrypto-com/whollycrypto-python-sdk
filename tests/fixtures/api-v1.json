@@ -1,7 +1,541 @@
 {
-  "merchant_version": "9.4.3",
+  "merchant_version": "9.4.4",
   "api_version": "v1",
   "endpoints": [
+    {
+      "id": "list-transfers",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/treasury/transfers",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "transfer_id": "YOUR_TRANSFER_ID",
+            "project_id": "YOUR_PROJECT_ID",
+            "asset_id": "YOUR_ASSET_ID",
+            "chain_slug": "ethereum",
+            "network": "mainnet",
+            "symbol": "USDC",
+            "decimals": 6,
+            "amount_atomic": "25000000",
+            "destination_address": "YOUR_DESTINATION_ADDRESS",
+            "dry_run": true,
+            "status": "queued",
+            "intent_id": null,
+            "needs_attention": false
+          }
+        ],
+        "pagination": {
+          "limit": 50,
+          "offset": 0,
+          "total": 1,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "prepare-transfer",
+      "method": "POST",
+      "path": "/v1/projects/{project_id}/treasury/transfers",
+      "access": "write",
+      "body": {
+        "transfer": {
+          "wallet_id": "YOUR_WALLET_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "action": "send",
+          "destination_address": "YOUR_DESTINATION_ADDRESS",
+          "amount_atomic": "25000000",
+          "fee_tier": "medium",
+          "dry_run": true
+        }
+      },
+      "response": {
+        "data": {
+          "transfer_id": "YOUR_TRANSFER_ID",
+          "project_id": "YOUR_PROJECT_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "chain_slug": "ethereum",
+          "network": "mainnet",
+          "symbol": "USDC",
+          "decimals": 6,
+          "amount_atomic": "25000000",
+          "destination_address": "YOUR_DESTINATION_ADDRESS",
+          "dry_run": true,
+          "status": "queued",
+          "intent_id": null,
+          "needs_attention": false
+        }
+      }
+    },
+    {
+      "id": "get-transfer",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/treasury/transfers/{transfer_id}",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": {
+          "transfer_id": "YOUR_TRANSFER_ID",
+          "project_id": "YOUR_PROJECT_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "chain_slug": "ethereum",
+          "network": "mainnet",
+          "symbol": "USDC",
+          "decimals": 6,
+          "amount_atomic": "25000000",
+          "destination_address": "YOUR_DESTINATION_ADDRESS",
+          "dry_run": false,
+          "status": "ready",
+          "intent_id": "YOUR_INTENT_ID",
+          "needs_attention": false,
+          "quote": {
+            "intent_id": "YOUR_INTENT_ID",
+            "wallet_id": "YOUR_WALLET_ID",
+            "asset_id": "YOUR_ASSET_ID",
+            "chain_slug": "ethereum",
+            "symbol": "USDC",
+            "decimals": 6,
+            "status": "quoted",
+            "amount_atomic": "25000000",
+            "destination_address": "YOUR_DESTINATION_ADDRESS",
+            "fee_asset_symbol": "ETH",
+            "fee_asset_decimals": 18,
+            "maximum_fee_atomic": "150000000000000",
+            "maximum_account_deposit_atomic": "0",
+            "dry_run": false,
+            "plan_hash": "YOUR_PLAN_HASH",
+            "quote_expires_at": "2026-12-17T15:05:00Z",
+            "transactions": [],
+            "approval_challenge": "YOUR_APPROVAL_CHALLENGE"
+          }
+        }
+      }
+    },
+    {
+      "id": "approve-transfer",
+      "method": "POST",
+      "path": "/v1/projects/{project_id}/treasury/transfers/{transfer_id}/approve",
+      "access": "write",
+      "body": {
+        "expected_plan_hash": "YOUR_PLAN_HASH",
+        "approval_challenge": "YOUR_APPROVAL_CHALLENGE",
+        "confirm": true
+      },
+      "response": {
+        "data": {
+          "transfer_id": "YOUR_TRANSFER_ID",
+          "project_id": "YOUR_PROJECT_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "chain_slug": "ethereum",
+          "network": "mainnet",
+          "symbol": "USDC",
+          "decimals": 6,
+          "amount_atomic": "25000000",
+          "destination_address": "YOUR_DESTINATION_ADDRESS",
+          "dry_run": false,
+          "status": "running",
+          "intent_id": "YOUR_INTENT_ID",
+          "needs_attention": false
+        }
+      }
+    },
+    {
+      "id": "cancel-transfer",
+      "method": "POST",
+      "path": "/v1/projects/{project_id}/treasury/transfers/{transfer_id}/cancel",
+      "access": "write",
+      "body": {},
+      "response": {
+        "data": {
+          "transfer_id": "YOUR_TRANSFER_ID",
+          "project_id": "YOUR_PROJECT_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "chain_slug": "ethereum",
+          "network": "mainnet",
+          "symbol": "USDC",
+          "decimals": 6,
+          "amount_atomic": "25000000",
+          "destination_address": "YOUR_DESTINATION_ADDRESS",
+          "dry_run": true,
+          "status": "queued",
+          "intent_id": null,
+          "needs_attention": false,
+          "cancel_requested": true
+        }
+      }
+    },
+    {
+      "id": "transfer-activity",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/treasury/activity",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "intent_id": "YOUR_INTENT_ID",
+            "wallet_id": "YOUR_WALLET_ID",
+            "asset_id": "YOUR_ASSET_ID",
+            "chain_slug": "ethereum",
+            "symbol": "USDC",
+            "decimals": 6,
+            "status": "quoted",
+            "amount_atomic": "25000000",
+            "destination_address": "YOUR_DESTINATION_ADDRESS",
+            "fee_asset_symbol": "ETH",
+            "fee_asset_decimals": 18,
+            "maximum_fee_atomic": "150000000000000",
+            "maximum_account_deposit_atomic": "0",
+            "dry_run": false,
+            "plan_hash": "YOUR_PLAN_HASH",
+            "quote_expires_at": "2026-12-17T15:05:00Z",
+            "transactions": []
+          }
+        ],
+        "pagination": {
+          "limit": 25,
+          "offset": 0,
+          "total": 1,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "get-activity-intent",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/treasury/activity/{intent_id}",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": {
+          "intent_id": "YOUR_INTENT_ID",
+          "wallet_id": "YOUR_WALLET_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "chain_slug": "ethereum",
+          "symbol": "USDC",
+          "decimals": 6,
+          "status": "quoted",
+          "amount_atomic": "25000000",
+          "destination_address": "YOUR_DESTINATION_ADDRESS",
+          "fee_asset_symbol": "ETH",
+          "fee_asset_decimals": 18,
+          "maximum_fee_atomic": "150000000000000",
+          "maximum_account_deposit_atomic": "0",
+          "dry_run": false,
+          "plan_hash": "YOUR_PLAN_HASH",
+          "quote_expires_at": "2026-12-17T15:05:00Z",
+          "transactions": []
+        }
+      }
+    },
+    {
+      "id": "list-sweeps",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/treasury/sweeps",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "asset_id": "YOUR_ASSET_ID",
+            "wallet_id": "YOUR_WALLET_ID",
+            "symbol": "USDC",
+            "chain_slug": "ethereum",
+            "decimals": 6,
+            "fee_asset_symbol": "ETH",
+            "fee_asset_decimals": 18,
+            "spending_supported": true,
+            "spending_ready": true,
+            "active_in_store": true,
+            "balance_atomic": "30000000",
+            "policy": {
+              "enabled": false,
+              "destination_address": "YOUR_DESTINATION_ADDRESS",
+              "minimum_amount_atomic": "25000000",
+              "keep_amount_atomic": "1000000",
+              "fee_tier": "medium",
+              "maximum_fee_percent": "2",
+              "gas_top_up_enabled": false
+            }
+          }
+        ],
+        "broadcast_enabled": true
+      }
+    },
+    {
+      "id": "get-sweep",
+      "method": "GET",
+      "path": "/v1/projects/{project_id}/treasury/sweeps/{asset_id}",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": {
+          "asset_id": "YOUR_ASSET_ID",
+          "wallet_id": "YOUR_WALLET_ID",
+          "symbol": "USDC",
+          "chain_slug": "ethereum",
+          "decimals": 6,
+          "fee_asset_symbol": "ETH",
+          "fee_asset_decimals": 18,
+          "spending_supported": true,
+          "spending_ready": true,
+          "active_in_store": true,
+          "balance_atomic": "30000000",
+          "policy": {
+            "enabled": false,
+            "destination_address": "YOUR_DESTINATION_ADDRESS",
+            "minimum_amount_atomic": "25000000",
+            "keep_amount_atomic": "1000000",
+            "fee_tier": "medium",
+            "maximum_fee_percent": "2",
+            "gas_top_up_enabled": false
+          }
+        },
+        "etag": "\"YOUR_ETAG\""
+      }
+    },
+    {
+      "id": "save-sweep",
+      "method": "PUT",
+      "path": "/v1/projects/{project_id}/treasury/sweeps/{asset_id}",
+      "access": "write",
+      "body": {
+        "enabled": false,
+        "destination_address": "YOUR_DESTINATION_ADDRESS",
+        "minimum_amount_atomic": "25000000",
+        "keep_amount_atomic": "1000000",
+        "fee_tier": "medium",
+        "maximum_fee_percent": "2",
+        "gas_top_up_enabled": false
+      },
+      "response": {
+        "data": {
+          "asset_id": "YOUR_ASSET_ID",
+          "wallet_id": "YOUR_WALLET_ID",
+          "symbol": "USDC",
+          "chain_slug": "ethereum",
+          "decimals": 6,
+          "fee_asset_symbol": "ETH",
+          "fee_asset_decimals": 18,
+          "spending_supported": true,
+          "spending_ready": true,
+          "active_in_store": true,
+          "balance_atomic": "30000000",
+          "policy": {
+            "enabled": false,
+            "destination_address": "YOUR_DESTINATION_ADDRESS",
+            "minimum_amount_atomic": "25000000",
+            "keep_amount_atomic": "1000000",
+            "fee_tier": "medium",
+            "maximum_fee_percent": "2",
+            "gas_top_up_enabled": false
+          }
+        },
+        "etag": "\"YOUR_ETAG\""
+      }
+    },
+    {
+      "id": "check-sweep-gas",
+      "method": "POST",
+      "path": "/v1/projects/{project_id}/treasury/sweeps/{asset_id}/gas-check",
+      "access": "read",
+      "body": {
+        "destination_address": "YOUR_DESTINATION_ADDRESS",
+        "minimum_amount_atomic": "25000000",
+        "fee_tier": "medium",
+        "gas_reserve_transactions": 2
+      },
+      "response": {
+        "data": {
+          "gas_status": "ready",
+          "gas_ready_source_count": 1,
+          "gas_required_source_count": 1,
+          "gas_shortfall_atomic": "0"
+        }
+      }
+    },
+    {
+      "id": "list-addresses",
+      "method": "GET",
+      "path": "/v1/address-book",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "name": "Vault",
+            "chain_slug": "ethereum",
+            "address": "YOUR_DESTINATION_ADDRESS",
+            "reference": "",
+            "tags": [
+              "cold"
+            ],
+            "description": "",
+            "id": "YOUR_ENTRY_ID",
+            "asset_id": "YOUR_ASSET_ID",
+            "revision": 1,
+            "symbol": "ETH",
+            "network": "mainnet",
+            "decimals": 18
+          }
+        ],
+        "pagination": {
+          "limit": 25,
+          "offset": 0,
+          "total": 1,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "create-address",
+      "method": "POST",
+      "path": "/v1/address-book",
+      "access": "write",
+      "body": {
+        "name": "Vault",
+        "chain_slug": "ethereum",
+        "address": "YOUR_DESTINATION_ADDRESS",
+        "reference": "",
+        "tags": [
+          "cold"
+        ],
+        "description": ""
+      },
+      "response": {
+        "data": {
+          "name": "Vault",
+          "chain_slug": "ethereum",
+          "address": "YOUR_DESTINATION_ADDRESS",
+          "reference": "",
+          "tags": [
+            "cold"
+          ],
+          "description": "",
+          "id": "YOUR_ENTRY_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "revision": 1,
+          "symbol": "ETH",
+          "network": "mainnet",
+          "decimals": 18
+        },
+        "etag": "\"YOUR_ETAG\""
+      }
+    },
+    {
+      "id": "get-address",
+      "method": "GET",
+      "path": "/v1/address-book/{entry_id}",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": {
+          "name": "Vault",
+          "chain_slug": "ethereum",
+          "address": "YOUR_DESTINATION_ADDRESS",
+          "reference": "",
+          "tags": [
+            "cold"
+          ],
+          "description": "",
+          "id": "YOUR_ENTRY_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "revision": 1,
+          "symbol": "ETH",
+          "network": "mainnet",
+          "decimals": 18
+        },
+        "etag": "\"YOUR_ETAG\""
+      }
+    },
+    {
+      "id": "update-address",
+      "method": "PUT",
+      "path": "/v1/address-book/{entry_id}",
+      "access": "write",
+      "body": {
+        "name": "Vault",
+        "chain_slug": "ethereum",
+        "address": "YOUR_DESTINATION_ADDRESS",
+        "reference": "",
+        "tags": [
+          "cold"
+        ],
+        "description": ""
+      },
+      "response": {
+        "data": {
+          "name": "Vault",
+          "chain_slug": "ethereum",
+          "address": "YOUR_DESTINATION_ADDRESS",
+          "reference": "",
+          "tags": [
+            "cold"
+          ],
+          "description": "",
+          "id": "YOUR_ENTRY_ID",
+          "asset_id": "YOUR_ASSET_ID",
+          "revision": 2,
+          "symbol": "ETH",
+          "network": "mainnet",
+          "decimals": 18
+        },
+        "etag": "\"YOUR_ETAG\""
+      }
+    },
+    {
+      "id": "delete-address",
+      "method": "DELETE",
+      "path": "/v1/address-book/{entry_id}",
+      "access": "write",
+      "body": null,
+      "response": {
+        "data": {
+          "id": "YOUR_ENTRY_ID",
+          "deleted": true
+        }
+      }
+    },
+    {
+      "id": "address-balances",
+      "method": "GET",
+      "path": "/v1/address-book/{entry_id}/balances",
+      "access": "read",
+      "body": null,
+      "response": {
+        "data": [
+          {
+            "asset_key": "native",
+            "asset_id": "YOUR_ASSET_ID",
+            "symbol": "ETH",
+            "decimals": 18,
+            "balance_atomic": "12000000000000000",
+            "balance_status": "fresh",
+            "value_usd": "30.40"
+          }
+        ],
+        "pagination": {
+          "limit": 25,
+          "offset": 0,
+          "total": 1,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "refresh-address",
+      "method": "POST",
+      "path": "/v1/address-book/{entry_id}/refresh",
+      "access": "write",
+      "body": {},
+      "response": {
+        "data": {
+          "queued": true,
+          "retry_after": 60
+        }
+      }
+    },
     {
       "id": "list-projects",
       "method": "GET",
@@ -18,6 +552,12 @@
             "permissions": {
               "read": true,
               "manage_workspace": true,
+              "treasury_read": false,
+              "treasury_prepare": false,
+              "treasury_approve": false,
+              "treasury_sweeps": false,
+              "address_book_read": false,
+              "address_book_manage": false,
               "create_stores": true,
               "create_invoices": true,
               "manage_assets": true,
@@ -50,6 +590,12 @@
             "permissions": {
               "read": true,
               "manage_workspace": true,
+              "treasury_read": false,
+              "treasury_prepare": false,
+              "treasury_approve": false,
+              "treasury_sweeps": false,
+              "address_book_read": false,
+              "address_book_manage": false,
               "create_invoices": true,
               "manage_assets": true,
               "cancel_invoices": true,
@@ -77,12 +623,18 @@
       "response": {
         "data": {
           "api_version": "v1",
-          "version": "9.4.3",
+          "version": "9.4.4",
           "access_level": "read_write",
           "project_count": 1,
           "permissions": {
             "read": true,
             "manage_workspace": true,
+            "treasury_read": false,
+            "treasury_prepare": false,
+            "treasury_approve": false,
+            "treasury_sweeps": false,
+            "address_book_read": false,
+            "address_book_manage": false,
             "create_stores": true,
             "create_invoices": true,
             "manage_assets": true,
@@ -101,7 +653,9 @@
             "invoice_cancel",
             "deliveries",
             "delivery_resend",
-            "conditional_updates"
+            "conditional_updates",
+            "treasury",
+            "address_book"
           ]
         }
       }
@@ -121,6 +675,12 @@
           "permissions": {
             "read": true,
             "manage_workspace": true,
+            "treasury_read": false,
+            "treasury_prepare": false,
+            "treasury_approve": false,
+            "treasury_sweeps": false,
+            "address_book_read": false,
+            "address_book_manage": false,
             "create_stores": true,
             "create_invoices": true,
             "manage_assets": true,
@@ -148,6 +708,12 @@
           "permissions": {
             "read": true,
             "manage_workspace": true,
+            "treasury_read": false,
+            "treasury_prepare": false,
+            "treasury_approve": false,
+            "treasury_sweeps": false,
+            "address_book_read": false,
+            "address_book_manage": false,
             "create_stores": true,
             "create_invoices": true,
             "manage_assets": true,
@@ -174,6 +740,12 @@
           "permissions": {
             "read": true,
             "manage_workspace": true,
+            "treasury_read": false,
+            "treasury_prepare": false,
+            "treasury_approve": false,
+            "treasury_sweeps": false,
+            "address_book_read": false,
+            "address_book_manage": false,
             "create_stores": true,
             "create_invoices": false,
             "manage_assets": false,
@@ -198,6 +770,12 @@
           "permissions": {
             "read": true,
             "manage_workspace": true,
+            "treasury_read": false,
+            "treasury_prepare": false,
+            "treasury_approve": false,
+            "treasury_sweeps": false,
+            "address_book_read": false,
+            "address_book_manage": false,
             "create_invoices": true,
             "manage_assets": true,
             "cancel_invoices": true,
@@ -227,6 +805,12 @@
           "permissions": {
             "read": true,
             "manage_workspace": true,
+            "treasury_read": false,
+            "treasury_prepare": false,
+            "treasury_approve": false,
+            "treasury_sweeps": false,
+            "address_book_read": false,
+            "address_book_manage": false,
             "create_invoices": true,
             "manage_assets": true,
             "cancel_invoices": true,
@@ -255,6 +839,12 @@
           "permissions": {
             "read": true,
             "manage_workspace": true,
+            "treasury_read": false,
+            "treasury_prepare": false,
+            "treasury_approve": false,
+            "treasury_sweeps": false,
+            "address_book_read": false,
+            "address_book_manage": false,
             "create_invoices": false,
             "manage_assets": false,
             "cancel_invoices": true,

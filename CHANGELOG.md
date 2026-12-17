@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add 18 merchant routes for Wholly Crypto 9.4.4. Preview fees, approve and track transfers, configure sweep rules and manage saved addresses with separate permissions.
+
 - Add 14 merchant workspace operations for Wholly Crypto 9.4.3, including discovery, reports, payment changes and delivery retries. Project, store and payment asset edits accept a conditional ETag.
 
 ## 2.7.0 - 2026-10-06

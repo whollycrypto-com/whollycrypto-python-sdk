@@ -234,6 +234,8 @@ the server binds idempotency to the original credential and **exact raw JSON byt
 
 ## Merchant API methods
 
+See [Treasury and address book](examples/treasury.md) for a preview-only example and permissions in Wholly Crypto 9.4.4 and later.
+
 See [merchant workspace discovery and edits](examples/workspace.md) for Wholly Crypto 9.4.3 and later. Read-only keys can list assigned projects and their stores without MCP. Workspace administration requires a separate grant.
 
 Merchant 5.6.0 adds these name-visibility controls. They affect the checkout header,
@@ -417,7 +419,7 @@ python -m build
 python -m twine check dist/*
 ```
 
-Tests cover all 32 merchant endpoints, validation, precision, retry identity, HTTP
+Tests cover all 50 merchant endpoints, validation, precision, retry identity, HTTP
 connection reuse, TLS rejection, signature verification and the durable receiver.
 They use only mocks/disposable loopback servers and SQLite, never live payments.
 Tests require OpenSSL CLI, SSL and SQLite support. Plain HTTP is available only for

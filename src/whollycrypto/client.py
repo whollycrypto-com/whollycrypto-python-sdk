@@ -92,6 +92,68 @@ class Client:
             "GET", self._project(project_id) + "/invoices/" + uuid_path(invoice_id) + "/payments", filters
         )
 
+    def list_transfers(self, project_id: str | UUID, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/treasury/transfers", filters)
+
+    def prepare_transfer(self, project_id: str | UUID, payload: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        return self._http.request("POST", self._project(project_id) + "/treasury/transfers", data=payload, idempotency_key=idempotency_key)
+
+    def get_transfer(self, project_id: str | UUID, transfer_id: str | UUID) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/treasury/transfers/" + uuid_path(transfer_id))
+
+    def approve_transfer(self, project_id: str | UUID, transfer_id: str | UUID, payload: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        return self._http.request("POST", self._project(project_id) + "/treasury/transfers/" + uuid_path(transfer_id) + "/approve", data=payload, idempotency_key=idempotency_key)
+
+    def cancel_transfer(self, project_id: str | UUID, transfer_id: str | UUID, idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        return self._http.request("POST", self._project(project_id) + "/treasury/transfers/" + uuid_path(transfer_id) + "/cancel", data={}, idempotency_key=idempotency_key)
+
+    def transfer_activity(self, project_id: str | UUID, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/treasury/activity", filters)
+
+    def get_activity_intent(self, project_id: str | UUID, intent_id: str | UUID) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/treasury/activity/" + uuid_path(intent_id))
+
+    def list_sweeps(self, project_id: str | UUID) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/treasury/sweeps")
+
+    def get_sweep(self, project_id: str | UUID, asset_id: str | UUID) -> dict[str, Any]:
+        return self._http.request("GET", self._project(project_id) + "/treasury/sweeps/" + uuid_path(asset_id))
+
+    def save_sweep(self, project_id: str | UUID, asset_id: str | UUID, payload: Mapping[str, Any], if_match: str) -> dict[str, Any]:
+        return self._http.request("PUT", self._project(project_id) + "/treasury/sweeps/" + uuid_path(asset_id), data=payload, if_match=if_match)
+
+    def check_sweep_gas(self, project_id: str | UUID, asset_id: str | UUID, payload: Mapping[str, Any]) -> dict[str, Any]:
+        return self._http.request("POST", self._project(project_id) + "/treasury/sweeps/" + uuid_path(asset_id) + "/gas-check", data=payload)
+
+    def list_addresses(self, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        return self._http.request("GET", "/v1/address-book", filters)
+
+    def create_address(self, payload: Mapping[str, Any], idempotency_key: str) -> dict[str, Any]:
+        if not isinstance(idempotency_key, str):
+            raise ValidationError("An explicit idempotency key is required.")
+        return self._http.request("POST", "/v1/address-book", data=payload, idempotency_key=idempotency_key)
+
+    def get_address(self, entry_id: str | UUID) -> dict[str, Any]:
+        return self._http.request("GET", "/v1/address-book/" + uuid_path(entry_id))
+
+    def update_address(self, entry_id: str | UUID, payload: Mapping[str, Any], if_match: str) -> dict[str, Any]:
+        return self._http.request("PUT", "/v1/address-book/" + uuid_path(entry_id), data=payload, if_match=if_match)
+
+    def delete_address(self, entry_id: str | UUID, if_match: str) -> dict[str, Any]:
+        return self._http.request("DELETE", "/v1/address-book/" + uuid_path(entry_id), if_match=if_match)
+
+    def address_balances(self, entry_id: str | UUID, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        return self._http.request("GET", "/v1/address-book/" + uuid_path(entry_id) + "/balances", filters)
+
+    def refresh_address(self, entry_id: str | UUID) -> dict[str, Any]:
+        return self._http.request("POST", "/v1/address-book/" + uuid_path(entry_id) + "/refresh", data={})
+
     def list_projects(self, filters: Mapping[str, Any] | None = None) -> dict[str, Any]:
         return self._http.request("GET", "/v1/projects", filters)
 
